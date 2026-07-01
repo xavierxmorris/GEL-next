@@ -33,6 +33,21 @@ describe('Button', () => {
     expect(screen.getByRole('link', { name: 'Link' })).toBeInTheDocument();
   });
 
+  it('exposes an accessible name for an icon-only button via aria-label', () => {
+    render(<Button iconBefore={ArrowRightIcon} aria-label="Menu" />);
+    expect(screen.getByRole('button', { name: 'Menu' })).toBeInTheDocument();
+  });
+
+  it('exposes an accessible name for an icon-only button via aria-labelledby', () => {
+    render(
+      <>
+        <span id="btn-label">Open menu</span>
+        <Button iconBefore={ArrowRightIcon} aria-labelledby="btn-label" />
+      </>,
+    );
+    expect(screen.getByRole('button', { name: 'Open menu' })).toBeInTheDocument();
+  });
+
   it('calls the onClick', async () => {
     const handleClick = vi.fn();
     render(<Button onClick={handleClick}>Button Click</Button>);
@@ -42,6 +57,43 @@ describe('Button', () => {
     await waitFor(() => {
       expect(handleClick).toHaveBeenCalledTimes(1);
     });
+  });
+});
+
+describe('Button accessible-name dev warning', () => {
+  let warnSpy: ReturnType<typeof vi.spyOn>;
+
+  beforeEach(() => {
+    vi.resetModules();
+    warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+  });
+
+  afterEach(() => {
+    warnSpy.mockRestore();
+  });
+
+  it('warns when an icon-only button has no accessible name', async () => {
+    const { Button: FreshButton } = await import('./button.component.js');
+    render(<FreshButton iconBefore={ArrowRightIcon} />);
+    expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('no accessible name'));
+  });
+
+  it('does not warn when an icon-only button has an aria-label', async () => {
+    const { Button: FreshButton } = await import('./button.component.js');
+    render(<FreshButton iconBefore={ArrowRightIcon} aria-label="Menu" />);
+    expect(warnSpy).not.toHaveBeenCalled();
+  });
+
+  it('does not warn when a button has visible text children', async () => {
+    const { Button: FreshButton } = await import('./button.component.js');
+    render(<FreshButton iconBefore={ArrowRightIcon}>Menu</FreshButton>);
+    expect(warnSpy).not.toHaveBeenCalled();
+  });
+
+  it('does not warn for a text-only button', async () => {
+    const { Button: FreshButton } = await import('./button.component.js');
+    render(<FreshButton>Save</FreshButton>);
+    expect(warnSpy).not.toHaveBeenCalled();
   });
 });
 

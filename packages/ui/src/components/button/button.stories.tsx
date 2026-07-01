@@ -197,31 +197,35 @@ export const Icons = () => (
     </div>
     <div className="mb-4 flex flex-col gap-2">
       <h2 className="typography-body-7 font-bold">Icon Only</h2>
+      <p className="typography-body-9">
+        Icon-only buttons must be given an accessible name via <code>aria-label</code> (or <code>aria-labelledby</code>
+        ), since the icon itself is <code>aria-hidden</code>.
+      </p>
       <h3 className="font-bold">Colors</h3>
       <div className="flex gap-2">
         {LOOKS.map(look => (
-          <Button key={look} look={look} iconAfter={BurgerIcon} />
+          <Button key={look} look={look} iconAfter={BurgerIcon} aria-label="Menu" />
         ))}
       </div>
       <div className="flex gap-2">
         {SOFT_LOOKS.map(look => (
-          <Button key={look} look={look} soft iconAfter={BurgerIcon} />
+          <Button key={look} look={look} soft iconAfter={BurgerIcon} aria-label="Menu" />
         ))}
       </div>
       <h3 className="font-bold">Sizes</h3>
       <div>
         {SIZES.map(size => (
-          <Button key={size} size={size} iconAfter={BurgerIcon} className="mr-2" />
+          <Button key={size} size={size} iconAfter={BurgerIcon} className="mr-2" aria-label="Menu" />
         ))}
       </div>
       <div>
         {SIZES.map(size => (
-          <Button key={size} size={size} iconAfter={BurgerIcon} soft className="mr-2" />
+          <Button key={size} size={size} iconAfter={BurgerIcon} soft className="mr-2" aria-label="Menu" />
         ))}
       </div>
       <h3 className="font-bold">Block</h3>
       <div className="flex flex-col gap-2">
-        <Button block iconAfter={BurgerIcon} />
+        <Button block iconAfter={BurgerIcon} aria-label="Menu" />
       </div>
     </div>
   </div>

@@ -8,7 +8,7 @@ import { resolveResponsiveVariant } from '../../utils/breakpoint.util.js';
 
 import { styles as buttonStyles } from './button.styles.js';
 import { type ButtonProps, ButtonRef } from './button.types.js';
-import { getIconSize } from './button.utils.js';
+import { getIconSize, warnIfMissingAccessibleName } from './button.utils.js';
 
 function BaseButton(
   {
@@ -34,6 +34,15 @@ function BaseButton(
   const { isFocusVisible, focusProps } = useFocusRing();
   const btnIconSize = useMemo(() => iconSize || getIconSize(size), [iconSize, size]);
   const breakpoint = useBreakpoint();
+
+  warnIfMissingAccessibleName({
+    hasIcon: !!IconBefore || !!IconAfter,
+    hasChildren: !!children,
+    ariaLabel: props['aria-label'],
+    ariaLabelledby: props['aria-labelledby'],
+    title: props.title,
+  });
+
   const styles = buttonStyles({
     size: resolveResponsiveVariant(size, breakpoint),
     look: resolveResponsiveVariant(look, breakpoint),

@@ -21,11 +21,19 @@ export type ButtonProps = {
    */
   children?: ReactNode;
   /**
-   * Places an icon within the button, after the button’s text
+   * Places an icon within the button, after the button’s text.
+   *
+   * The icon is rendered `aria-hidden`. If the button is icon-only (no
+   * `children`), you must provide an accessible name via `aria-label` or
+   * `aria-labelledby`, otherwise screen readers announce an unnamed button.
    */
   iconAfter?: (props: IconProps) => JSX.Element;
   /**
-   * Places an icon within the button, before the button’s text
+   * Places an icon within the button, before the button’s text.
+   *
+   * The icon is rendered `aria-hidden`. If the button is icon-only (no
+   * `children`), you must provide an accessible name via `aria-label` or
+   * `aria-labelledby`, otherwise screen readers announce an unnamed button.
    */
   iconBefore?: (props: IconProps) => JSX.Element;
   /**

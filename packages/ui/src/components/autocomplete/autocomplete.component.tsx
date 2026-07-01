@@ -130,7 +130,11 @@ function Autocomplete<T extends object>(
           {...mergeProps(buttonProps, focusProps)}
           //React Aria provides Esc key to clear the input field. But accessibility guidelines require clear button to be focused. So we are preventing the default behavior of Esc key.
           onKeyDown={() => false}
-          tabIndex={0}
+          // The clear button is only perceivable when the input has a value and the
+          // listbox popover is closed. While the popover is open react-aria marks
+          // outside content (including this button) `aria-hidden`, so keeping it in
+          // the tab order would make it focusable-but-hidden (axe `aria-hidden-focus`).
+          tabIndex={state.inputValue !== '' && !state.isOpen ? 0 : -1}
           ref={clearButtonRef}
           style={{ visibility: state.inputValue !== '' ? 'visible' : 'hidden' }}
           className={clearButtonStyle()}

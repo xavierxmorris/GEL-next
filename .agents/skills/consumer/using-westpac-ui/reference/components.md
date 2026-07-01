@@ -306,7 +306,18 @@ import { ArrowRightIcon } from '@westpac/ui/icon';
 <Button block>Full width</Button>
 ```
 
-**Capabilities:** Responsive look/size/soft/block/justify · Icons before/after · Polymorphic tag (button/a/span/div) · Soft variants for primary/hero/faint · Icon-only mode (no children) · Accessible focus ring · Disabled state via `disabled` prop · Forwards ref
+> **Accessibility — icon-only buttons:** When a Button has an icon but no text children
+> (icon-only mode), you **must** provide an accessible name via `aria-label` (or
+> `aria-labelledby`), because the icon is rendered `aria-hidden`. Without it the button has no
+> accessible name (fails axe `button-name`). `aria-label`/`aria-labelledby` pass straight through
+> to the underlying element. In development, an icon-only Button with no accessible name logs a
+> one-time `console.warn`; this is stripped in production builds.
+>
+> ```tsx
+> <Button look="link" iconBefore={SearchIcon} aria-label="Search" />
+> ```
+
+**Capabilities:** Responsive look/size/soft/block/justify · Icons before/after · Polymorphic tag (button/a/span/div) · Soft variants for primary/hero/faint · Icon-only mode (no children, requires `aria-label`/`aria-labelledby`) · Accessible focus ring · Disabled state via `disabled` prop · Forwards ref
 
 ---
 
@@ -824,7 +835,10 @@ const [open, setOpen] = useState(false);
 
 Multiple selection dropdown.
 
-**Capabilities:** Multiple item selection · Built on internal selection state
+The trigger is a `role="combobox"` button. Provide `aria-label` or `aria-labelledby` to give it an
+accessible name; when neither is supplied the `placeholder` is used as the trigger's accessible name.
+
+**Capabilities:** Multiple item selection · Built on internal selection state · `aria-label`/`aria-labelledby` forwarded to the trigger (defaults to `placeholder`)
 
 ---
 

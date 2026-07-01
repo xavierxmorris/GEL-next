@@ -51,7 +51,7 @@ export function MultiSelectSelectAllOption() {
 
   // Need to manually handle keyboard accessibility due to component complexity
   const handleInputKeyDown = useCallback(
-    (e: KeyboardEvent<HTMLDivElement>) => {
+    (e: KeyboardEvent<HTMLLIElement>) => {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
         const firstItem = listBoxRef.current?.querySelector('[data-key]') as HTMLElement;
@@ -79,7 +79,7 @@ export function MultiSelectSelectAllOption() {
   }
 
   return (
-    <div
+    <li
       className={styles.listItem()}
       key="select-all"
       {...mergeProps(optionProps, focusProps)}
@@ -99,6 +99,6 @@ export function MultiSelectSelectAllOption() {
         </div>
         <span className={styles.label()}>Select all</span>
       </div>
-    </div>
+    </li>
   );
 }

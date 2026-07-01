@@ -44,6 +44,8 @@ export function BaseMultiSelect<T extends MultiSelectValue = MultiSelectValue>({
   hideFilter = false,
   hideSelectAll = false,
   width = 'full',
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
   ...props
 }: MultiSelectProps<T>) {
   const [filterText, setFilterText] = useState('');
@@ -64,7 +66,7 @@ export function BaseMultiSelect<T extends MultiSelectValue = MultiSelectValue>({
   const inputRef = useRef<HTMLInputElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
-  const selectAllRef = useRef<HTMLInputElement>(null);
+  const selectAllRef = useRef<HTMLLIElement>(null);
   const listBoxRef = useRef<HTMLUListElement>(null);
 
   const overlayState = useOverlayTriggerState({
@@ -116,6 +118,8 @@ export function BaseMultiSelect<T extends MultiSelectValue = MultiSelectValue>({
           triggerProps={triggerProps}
           id={id}
           width={width}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
         />
         {overlayState.isOpen && (
           <MultiSelectDropdown setFilterText={setFilterText} hideFilter={hideFilter} {...listBoxProps} />
