@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GEL-next Design System — Preview</title>
+<script>
+  (() => {
+    const param = new URLSearchParams(window.location.search).get("scoutTheme");
+    const theme =
+      param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --cp-bg: #f7f4ef;
+    --cp-bg-elevated: #fcfbf8;
+    --cp-surface: #ffffff;
+    --cp-surface-soft: #f5f5f5;
+    --cp-border: #dedede;
+    --cp-border-strong: #919191;
+    --cp-text: #242424;
+    --cp-text-muted: #5c5c5c;
+    --cp-text-soft: #6f6f6f;
+    --cp-accent: #b11f4b;
+    --cp-accent-hover: #9a1a41;
+    --cp-accent-soft: rgba(177, 31, 75, 0.08);
+    --cp-accent-fg: #ffffff;
+    --cp-success: #16a34a;
+    --cp-danger: #dc2626;
+    --cp-warning: #f59e0b;
+    --cp-link: #0078d4;
+    --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+    --cp-overlay: rgba(255, 255, 255, 0.8);
+    --cp-panel: rgba(255, 255, 255, 0.86);
+    --cp-panel-strong: rgba(255, 255, 255, 0.96);
+    --cp-sheen: rgba(255, 255, 255, 0.55);
+    --cp-highlight: rgba(177, 31, 75, 0.12);
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --cp-bg: #3d3b3a;
+    --cp-bg-elevated: #343231;
+    --cp-surface: #292929;
+    --cp-surface-soft: #2e2e2e;
+    --cp-border: #474747;
+    --cp-border-strong: #5f5f5f;
+    --cp-text: #dedede;
+    --cp-text-muted: #919191;
+    --cp-text-soft: #b0b0b0;
+    --cp-accent: #fd8ea1;
+    --cp-accent-hover: #fb7b91;
+    --cp-accent-soft: rgba(253, 142, 161, 0.14);
+    --cp-accent-fg: #1a1a1a;
+    --cp-success: #4ade80;
+    --cp-danger: #f87171;
+    --cp-warning: #fbbf24;
+    --cp-link: #4da6ff;
+    --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+    --cp-overlay: rgba(41, 41, 41, 0.88);
+    --cp-panel: rgba(41, 41, 41, 0.72);
+    --cp-panel-strong: rgba(41, 41, 41, 0.96);
+    --cp-sheen: rgba(255, 255, 255, 0.04);
+    --cp-highlight: rgba(253, 142, 161, 0.12);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--cp-bg);
+    color: var(--cp-text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  code, .mono { font-family: Consolas, "Courier New", Courier, monospace; }
+
+  /* ---------- Header ---------- */
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--cp-panel-strong);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--cp-border);
+    padding: 14px clamp(16px, 4vw, 40px);
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .brandmark {
+    width: 34px; height: 34px; border-radius: 8px;
+    display: grid; place-items: center; font-weight: 700; font-size: 15px;
+    color: #fff; letter-spacing: .3px;
+    background: var(--brand-hero, var(--cp-accent));
+    box-shadow: 0 0 2px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.14);
+    flex: none;
+  }
+  .top h1 { font-size: 17px; margin: 0; font-weight: 650; }
+  .top .sub { font-size: 12.5px; color: var(--cp-text-muted); margin-top: 1px; }
+  .spacer { flex: 1 1 auto; }
+  .segment {
+    display: inline-flex; background: var(--cp-surface-soft);
+    border: 1px solid var(--cp-border); border-radius: 10px; padding: 3px; gap: 2px;
+  }
+  .segment button {
+    font: inherit; font-size: 12.5px; font-weight: 600;
+    border: 0; background: transparent; color: var(--cp-text-muted);
+    padding: 6px 11px; border-radius: 7px; cursor: pointer; transition: .12s;
+    letter-spacing: .2px;
+  }
+  .segment button:hover { color: var(--cp-text); }
+  .segment button[aria-pressed="true"] {
+    background: var(--cp-surface); color: var(--cp-text);
+    box-shadow: 0 0 2px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.14);
+  }
+  .segment button.brandbtn[aria-pressed="true"] { color: #fff; }
+
+  /* ---------- Layout ---------- */
+  main { max-width: 1120px; margin: 0 auto; padding: 8px clamp(16px, 4vw, 40px) 80px; }
+  .lede { color: var(--cp-text-muted); font-size: 14.5px; max-width: 70ch; margin: 22px 0 8px; }
+  .lede code { background: var(--cp-accent-soft); color: var(--cp-accent); padding: 1px 6px; border-radius: 6px; font-size: 12.5px; }
+
+  section { margin-top: 40px; }
+  .sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--cp-border); padding-bottom: 8px; }
+  .sec-head h2 { font-size: 15px; margin: 0; letter-spacing: .3px; text-transform: uppercase; color: var(--cp-text); }
+  .sec-head .tag { font-size: 11.5px; color: var(--cp-text-soft); font-family: Consolas, monospace; }
+  .sec-note { font-size: 13px; color: var(--cp-text-muted); margin: 10px 0 16px; }
+
+  .card {
+    background: var(--cp-surface); border: 1px solid var(--cp-border);
+    border-radius: 16px; padding: 20px;
+    box-shadow: 0 0 2px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.14);
+  }
+  .grid { display: grid; gap: 16px; }
+
+  /* ---------- Color ramps ---------- */
+  .ramp-label { display: flex; align-items: center; gap: 8px; font-weight: 650; font-size: 13px; margin: 14px 0 6px; }
+  .ramp-label .fam-dot { width: 12px; height: 12px; border-radius: 3px; }
+  .ramp { display: grid; grid-template-columns: repeat(11, 1fr); border-radius: 10px; overflow: hidden; border: 1px solid var(--cp-border); }
+  .swatch { aspect-ratio: 1 / 1.15; display: flex; flex-direction: column; justify-content: flex-end; padding: 6px; min-width: 0; }
+  .swatch .s-stop { font-size: 10px; font-weight: 700; }
+  .swatch .s-hex { font-size: 8.5px; font-family: Consolas, monospace; opacity: .82; white-space: nowrap; }
+  @media (max-width: 720px){ .swatch .s-hex { display:none; } }
+
+  /* semantic token list */
+  .tok-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .tok {
+    display: flex; align-items: center; gap: 10px; padding: 8px;
+    border: 1px solid var(--cp-border); border-radius: 10px; background: var(--cp-bg-elevated);
+  }
+  .tok .chip { width: 30px; height: 30px; border-radius: 7px; flex: none; border: 1px solid rgba(0,0,0,.12); }
+  .tok .t-name { font-size: 12px; font-weight: 600; }
+  .tok .t-val { font-size: 10.5px; color: var(--cp-text-soft); font-family: Consolas, monospace; }
+
+  /* ---------- Type scale ---------- */
+  .type-row { display: grid; grid-template-columns: 118px 1fr; gap: 16px; align-items: baseline; padding: 9px 0; border-bottom: 1px dashed var(--cp-border); }
+  .type-row:last-child { border-bottom: 0; }
+  .type-meta { font-size: 11.5px; color: var(--cp-text-soft); font-family: Consolas, monospace; padding-top: 6px; }
+  .type-sample { color: var(--cp-text); line-height: 1.2; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+  /* ---------- Spacing / radius ---------- */
+  .scale-row { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; padding: 6px 0; }
+  .scale-row .lbl { font-size: 12px; font-family: Consolas, monospace; color: var(--cp-text-muted); }
+  .bar { height: 16px; border-radius: 4px; background: var(--brand-hero, var(--cp-accent)); }
+  .radii { display: flex; flex-wrap: wrap; gap: 16px; }
+  .radius-box { width: 76px; }
+  .radius-box .sq { height: 60px; border: 2px solid var(--brand-hero, var(--cp-accent)); background: var(--cp-accent-soft); }
+  .radius-box .cap { font-size: 11px; font-family: Consolas, monospace; color: var(--cp-text-muted); margin-top: 6px; text-align: center; }
+
+  /* ---------- Components (rendered w/ live brand tokens) ---------- */
+  .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .demo h3 { font-size: 12.5px; margin: 0 0 12px; text-transform: uppercase; letter-spacing: .4px; color: var(--cp-text-muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .row + .row { margin-top: 12px; }
+
+  /* GEL button (chrome-agnostic; colors from brand tokens via inline style) */
+  .gel-btn {
+    font-family: inherit; font-weight: 600; border: 1px solid transparent; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+    transition: filter .12s, background .12s;
+  }
+  .gel-btn:hover { filter: brightness(0.94); }
+  .gel-btn.sz-small { height: 30px; padding: 0 9px; border-radius: 3px; font-size: 14px; }
+  .gel-btn.sz-medium { height: 36px; padding: 0 12px; border-radius: 4px; font-size: 16px; }
+  .gel-btn.sz-large { height: 42px; padding: 0 15px; border-radius: 5px; font-size: 16px; }
+  .gel-btn.sz-xlarge { height: 48px; padding: 0 18px; border-radius: 6px; font-size: 18px; }
+  .gel-btn.is-disabled { opacity: .5; cursor: not-allowed; }
+
+  .gel-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 3px; font-size: 12px; font-weight: 700; border: 1px solid transparent; }
+
+  .gel-alert { display: flex; gap: 12px; padding: 14px 16px; border-radius: 5px; border: 1px solid; font-size: 13.5px; }
+  .gel-alert .a-icon { width: 20px; height: 20px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 12px; }
+  .gel-alert .a-title { font-weight: 700; margin-bottom: 2px; }
+  .gel-alert + .gel-alert { margin-top: 10px; }
+
+  .gel-field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+  .gel-field .hint { font-size: 12px; color: var(--cp-text-muted); margin-top: 5px; }
+  .gel-input {
+    width: 100%; height: 36px; padding: 0 12px; font: inherit; font-size: 15px;
+    border-radius: 4px; border: 1px solid var(--cp-border-strong); background: var(--cp-surface);
+    color: var(--cp-text); outline: none;
+  }
+  .gel-input:focus { box-shadow: 0 0 0 3px var(--brand-focus, var(--cp-accent-soft)); border-color: var(--brand-hero, var(--cp-accent)); }
+  .gel-input.invalid { border-color: var(--cp-danger); }
+  .gel-input.invalid:focus { box-shadow: 0 0 0 3px rgba(196,0,0,.25); }
+
+  .foot { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--cp-border); font-size: 12.5px; color: var(--cp-text-soft); }
+  .foot code { background: var(--cp-surface-soft); padding: 1px 6px; border-radius: 6px; }
+  a { color: var(--cp-link); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brandmark" id="brandmark">W</div>
+  <div>
+    <h1>GEL-next Design System</h1>
+    <div class="sub">Westpac Group · Global Experience Language — token &amp; component preview</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="segment" id="brandSeg" role="group" aria-label="Brand">
+    <button class="brandbtn" data-brand="wbc" aria-pressed="true">Westpac</button>
+    <button class="brandbtn" data-brand="stg" aria-pressed="false">St.George</button>
+    <button class="brandbtn" data-brand="bom" aria-pressed="false">BoM</button>
+    <button class="brandbtn" data-brand="bsa" aria-pressed="false">BankSA</button>
+  </div>
+  <div class="segment" id="themeSeg" role="group" aria-label="Theme">
+    <button data-theme="light" aria-pressed="true">Light</button>
+    <button data-theme="dark" aria-pressed="false">Dark</button>
+  </div>
+</header>
+
+<main>
+  <p class="lede">
+    Live preview of <code>@westpac/style-config</code> tokens and <code>@westpac/ui</code>
+    components, generated from the real repository. Switch <strong>brand</strong> to re-theme
+    every swatch and component — the visual equivalent of setting
+    <code>data-brand</code> in the code. Values mirror <code>design-spec.md</code> in this folder.
+  </p>
+
+  <!-- PRIMITIVE COLORS -->
+  <section id="primitives">
+    <div class="sec-head"><h2>Primitive Colours</h2><span class="tag" id="primTag">theme-wbc.css</span></div>
+    <p class="sec-note">Seven accent families, each an 11-stop ramp (50 → 950). These are per-brand and change with the toggle above.</p>
+    <div class="card" id="rampHost"></div>
+  </section>
+
+  <!-- RESERVED STATUS -->
+  <section id="reserved">
+    <div class="sec-head"><h2>Reserved / Status Colours</h2><span class="tag">shared/colors.css</span></div>
+    <p class="sec-note">Shared across <em>all</em> brands — success, info, warning, danger, system.</p>
+    <div class="card" id="reservedHost"></div>
+  </section>
+
+  <!-- SEMANTIC -->
+  <section id="semantic">
+    <div class="sec-head"><h2>Semantic Tokens</h2><span class="tag">alias → primitive</span></div>
+    <p class="sec-note">Brand-agnostic names that alias onto the primitives above. Resolved values shown for the active brand.</p>
+    <div class="grid" style="grid-template-columns: 1fr;">
+      <div class="card">
+        <div class="ramp-label">Background &amp; Surface</div>
+        <div class="tok-grid" id="semBg"></div>
+        <div class="ramp-label" style="margin-top:18px;">Text</div>
+        <div class="tok-grid" id="semText"></div>
+        <div class="ramp-label" style="margin-top:18px;">Border</div>
+        <div class="tok-grid" id="semBorder"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TYPOGRAPHY -->
+  <section id="type">
+    <div class="sec-head"><h2>Type Scale</h2><span class="tag">typography.css</span></div>
+    <p class="sec-note">11 steps shared by <code class="mono">typography-body-*</code> and
+      <code class="mono">typography-brand-*</code>. Sizes in rem (16px root). Rendered sizes capped for layout.</p>
+    <div class="card" id="typeHost"></div>
+  </section>
+
+  <!-- SPACING + RADIUS -->
+  <section id="space">
+    <div class="sec-head"><h2>Spacing &amp; Radius</h2><span class="tag">6px base · borders.css</span></div>
+    <div class="demo-grid">
+      <div class="card">
+        <h3 class="demo" style="margin:0 0 12px;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--cp-text-muted);">Spacing — <code class="mono">--spacing: 0.375rem</code> (6px)</h3>
+        <div id="spaceHost"></div>
+      </div>
+      <div class="card">
+        <h3 class="demo" style="margin:0 0 12px;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--cp-text-muted);">Border Radius</h3>
+        <div class="radii" id="radiusHost"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section id="components">
+    <div class="sec-head"><h2>Key Components</h2><span class="tag">@westpac/ui</span></div>
+    <p class="sec-note">Rendered with the active brand's live tokens. Full inventory (49 components) in <code>design-spec.md</code>.</p>
+
+    <div class="demo-grid">
+      <div class="card demo">
+        <h3>Button — looks</h3>
+        <div class="row" id="btnLooks"></div>
+        <div class="row" id="btnSoft"></div>
+        <div class="row" id="btnState"></div>
+      </div>
+
+      <div class="card demo">
+        <h3>Button — sizes</h3>
+        <div class="row" id="btnSizes"></div>
+        <h3 style="margin-top:18px;">Badge</h3>
+        <div class="row" id="badges"></div>
+        <div class="row" id="badgesSoft"></div>
+      </div>
+    </div>
+
+    <div class="demo-grid" style="margin-top:18px;">
+      <div class="card demo">
+        <h3>Alert</h3>
+        <div id="alerts"></div>
+      </div>
+      <div class="card demo">
+        <h3>Field / Input</h3>
+        <div class="gel-field" style="margin-bottom:16px;">
+          <label for="i1">Email address</label>
+          <input class="gel-input" id="i1" type="email" placeholder="you@example.com" />
+          <div class="hint">We'll never share your email.</div>
+        </div>
+        <div class="gel-field">
+          <label for="i2">Account number</label>
+          <input class="gel-input invalid" id="i2" value="12-34" aria-invalid="true" />
+          <div class="hint" id="errline" style="color:var(--cp-danger);font-weight:600;">Enter a valid account number.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    Preview artifact · Division 4 (Penpot / visual). Themed with the Clawpilot palette
+    (<code>var(--cp-*)</code>); GEL brand colours are shown as data. Import guidance:
+    <code>penpot-setup.md</code> · full spec: <code>design-spec.md</code>.
+  </div>
+</main>
+
+<script id="tokens" type="application/json">{"brands":{"wbc":{"ramps":{"muted":{"50":"#f9f9fa","100":"#f5f5f6","200":"#dedee1","300":"#b6b6bc","400":"#8e8d98","500":"#706f7c","600":"#5b5b6a","700":"#464651","800":"#323238","900":"#1c1c1f","950":"#161619"},"primary":{"50":"#fff0f0","100":"#facccb","200":"#f46e69","300":"#f1423c","400":"#ee221b","500":"#da1710","600":"#b9140e","700":"#99100b","800":"#780d09","900":"#570906","950":"#370604"},"hero":{"50":"#f1f0fa","100":"#e2e1f4","200":"#a9a5df","300":"#6f69c9","400":"#423c97","500":"#1f1c4f","600":"#18144d","700":"#130f48","800":"#0d093e","900":"#090538","950":"#060236"},"pop":{"50":"#fff5fd","100":"#ffecfb","200":"#ffcff6","300":"#ff9eed","400":"#ff6ee4","500":"#ff3ddb","600":"#d934ba","700":"#b32b99","800":"#8c2278","900":"#59154d","950":"#330c2c"},"holler":{"50":"#faf1fd","100":"#ebcdf9","200":"#ce84f0","300":"#bc57eb","400":"#ad32e6","500":"#991ad6","600":"#8717ba","700":"#70139b","800":"#5c0f7f","900":"#450c5f","950":"#2e0840"},"sing":{"50":"#faf2f2","100":"#f5d9d9","200":"#efa2a2","300":"#e76969","400":"#cf2c2c","500":"#990000","600":"#860000","700":"#710000","800":"#5d0000","900":"#4d0000","950":"#410000"},"dance":{"50":"#fef4eb","100":"#fde7d3","200":"#fbcba2","300":"#f9b071","400":"#f79540","500":"#f57a0f","600":"#ce6409","700":"#9d4c07","800":"#713705","900":"#401f03","950":"#2c1502"}},"semantic":{"background":{"white":"#ffffff","pale":"#f5f5f6","faint":"#f9f9fa","primary":"#da1710","hero":"#1f1c4f"},"text":{"body":"#161619","heading":"#1f1c4f","muted":"#706f7c","primary":"#da1710","hero":"#1f1c4f","holler":"#991ad6","link":"#da1710","success":"#008000","info":"#0074c4","warning":"#c53b00","danger":"#c40000","mono":"#ffffff"},"border":{"muted":"#706f7c","muted-strong":"#8e8d98","muted-mild":"#b6b6bc","muted-soft":"#dedee1","primary":"#da1710","hero":"#1f1c4f","pop":"#ff3ddb","holler":"#991ad6","focus":"#bc57eb"},"surface-hero":"#1f1c4f","surface-primary":"#da1710","surface-hero-faint":"#f1f0fa","surface-primary-faint":"#fff0f0","surface-muted-pale":"#f5f5f6","surface-muted-soft":"#dedee1","surface-info-faint":"#f2f8fc","surface-success-faint":"#f2f9f2","surface-warning-faint":"#fcf5f2","surface-danger-faint":"#fcf2f2","surface-info":"#0074c4","surface-success":"#008000","surface-warning":"#c53b00","surface-danger":"#c40000","text-mono":"#ffffff","text-body":"#161619","text-muted":"#706f7c","text-heading":"#1f1c4f","border-muted-strong":"#8e8d98"},"mono":{"white":"#ffffff","black":"#000000"}},"stg":{"ramps":{"muted":{"50":"#f9f9f9","100":"#f5f5f4","200":"#e1e1e0","300":"#b2b2ae","400":"#8d8c81","500":"#727163","600":"#5e5d55","700":"#4c4c48","800":"#393937","900":"#1c1c1c","950":"#141414"},"primary":{"50":"#fff0f0","100":"#ffc7c7","200":"#f87272","300":"#f44848","400":"#f21818","500":"#e30000","600":"#bc0000","700":"#980000","800":"#750000","900":"#5b0000","950":"#380000"},"hero":{"50":"#ecf8f0","100":"#c2eace","200":"#6dcb89","300":"#2fa854","400":"#219d4b","500":"#008739","600":"#007334","700":"#005f32","800":"#004833","900":"#003323","950":"#002a1c"},"pop":{"50":"#f1fbe5","100":"#e5f7cf","200":"#c2ec8e","300":"#abe562","400":"#93d83b","500":"#78be20","600":"#619b18","700":"#4b7910","800":"#365909","900":"#223b04","950":"#132402"},"holler":{"50":"#f5f2fb","100":"#e6dff5","200":"#bba3e2","300":"#9b73d2","400":"#814ec5","500":"#502d79","600":"#46276b","700":"#3e225f","800":"#341b50","900":"#2c1645","950":"#27133e"},"sing":{"50":"#edf8fe","100":"#e1f4fe","200":"#b9e6fc","300":"#91dcfb","400":"#5ad2fa","500":"#3fc3eb","600":"#319cbd","700":"#23768f","800":"#155264","900":"#09303c","950":"#04212a"},"dance":{"50":"#fff3eb","100":"#ffe7d6","200":"#ffcba8","300":"#ffb380","400":"#ff9752","500":"#ff7f29","600":"#cf6200","700":"#9d4800","800":"#6e3100","900":"#421a00","950":"#2c0f00"}},"semantic":{"background":{"white":"#ffffff","pale":"#f5f5f4","faint":"#f9f9f9","primary":"#e30000","hero":"#008739"},"text":{"body":"#004833","heading":"#007334","muted":"#727163","primary":"#e30000","hero":"#007334","holler":"#502d79","link":"#e30000","success":"#008000","info":"#0074c4","warning":"#c53b00","danger":"#c40000","mono":"#ffffff"},"border":{"muted":"#727163","muted-strong":"#8d8c81","muted-mild":"#b2b2ae","muted-soft":"#e1e1e0","primary":"#e30000","hero":"#008739","pop":"#78be20","holler":"#502d79","focus":"#9b73d2"},"surface-hero":"#008739","surface-primary":"#e30000","surface-hero-faint":"#ecf8f0","surface-primary-faint":"#fff0f0","surface-muted-pale":"#f5f5f4","surface-muted-soft":"#e1e1e0","surface-info-faint":"#f2f8fc","surface-success-faint":"#f2f9f2","surface-warning-faint":"#fcf5f2","surface-danger-faint":"#fcf2f2","surface-info":"#0074c4","surface-success":"#008000","surface-warning":"#c53b00","surface-danger":"#c40000","text-mono":"#ffffff","text-body":"#004833","text-muted":"#727163","text-heading":"#007334","border-muted-strong":"#8d8c81"},"mono":{"white":"#ffffff","black":"#000000"}},"bom":{"ramps":{"muted":{"50":"#fbfbfd","100":"#f7f7f7","200":"#dedee1","300":"#b6b6bc","400":"#8e8d98","500":"#706f7c","600":"#5b5b6a","700":"#464651","800":"#323238","900":"#1c1c1f","950":"#161619"},"primary":{"50":"#fff4f3","100":"#ffcbc7","200":"#ff7c6a","300":"#f24300","400":"#e43f00","500":"#d13900","600":"#b02f00","700":"#8f2400","800":"#6f1a00","900":"#501000","950":"#380900"},"hero":{"50":"#f6f5ff","100":"#dad6fe","200":"#c6c0fd","300":"#a094fc","400":"#685ac0","500":"#534891","600":"#433781","700":"#33286a","800":"#261b58","900":"#20024e","950":"#1b0045"},"pop":{"50":"#f6f5ff","100":"#ebe9fe","200":"#dad6fe","300":"#c6c0fd","400":"#b2aafd","500":"#a094fc","600":"#7d67fa","700":"#5b31f8","800":"#3d0dc0","900":"#200470","950":"#140250"},"holler":{"50":"#eeedf8","100":"#dfddf3","200":"#c1bce8","300":"#a39cdc","400":"#8379cf","500":"#685ac0","600":"#5141ac","700":"#3f3288","800":"#2b2162","900":"#19123e","950":"#0e0928"},"sing":{"50":"#fff1ea","100":"#fee3d4","200":"#fec6a3","300":"#fda85f","400":"#ed9019","500":"#d17e15","600":"#a5620e","700":"#7c4908","800":"#553004","900":"#321a01","950":"#210f01"},"dance":{"50":"#ffe9e7","100":"#ffcfcb","200":"#ff9b90","300":"#ff6244","400":"#d63c00","500":"#9e2a00","600":"#822100","700":"#671800","800":"#490e00","900":"#300700","950":"#230400"}},"semantic":{"background":{"white":"#ffffff","pale":"#f7f7f7","faint":"#fbfbfd","primary":"#d13900","hero":"#534891"},"text":{"body":"#20024e","heading":"#534891","muted":"#706f7c","primary":"#d13900","hero":"#534891","holler":"#685ac0","link":"#d13900","success":"#008000","info":"#0074c4","warning":"#c53b00","danger":"#c40000","mono":"#ffffff"},"border":{"muted":"#706f7c","muted-strong":"#8e8d98","muted-mild":"#b6b6bc","muted-soft":"#dedee1","primary":"#d13900","hero":"#534891","pop":"#a094fc","holler":"#685ac0","focus":"#8379cf"},"surface-hero":"#534891","surface-primary":"#d13900","surface-hero-faint":"#f6f5ff","surface-primary-faint":"#fff4f3","surface-muted-pale":"#f7f7f7","surface-muted-soft":"#dedee1","surface-info-faint":"#f2f8fc","surface-success-faint":"#f2f9f2","surface-warning-faint":"#fcf5f2","surface-danger-faint":"#fcf2f2","surface-info":"#0074c4","surface-success":"#008000","surface-warning":"#c53b00","surface-danger":"#c40000","text-mono":"#ffffff","text-body":"#20024e","text-muted":"#706f7c","text-heading":"#534891","border-muted-strong":"#8e8d98"},"mono":{"white":"#ffffff","black":"#000000"}},"bsa":{"ramps":{"muted":{"50":"#f9f9fa","100":"#f5f5f6","200":"#dedee1","300":"#b6b6bc","400":"#8e8d98","500":"#706f7c","600":"#5b5b6a","700":"#464651","800":"#323238","900":"#1c1c1f","950":"#161619"},"primary":{"50":"#fef0f1","100":"#fccbcc","200":"#f96a6f","300":"#f9434f","400":"#ed1f30","500":"#d81b2b","600":"#b61523","700":"#98101b","800":"#7a0a14","900":"#56050b","950":"#380205"},"hero":{"50":"#e9f1fb","100":"#b5d0f2","200":"#4c8de1","300":"#2574da","400":"#1050a2","500":"#002f6c","600":"#00285e","700":"#002657","800":"#001f47","900":"#001b3d","950":"#001838"},"pop":{"50":"#e3fafc","100":"#c1f6fa","200":"#69ebf7","300":"#09d9ec","400":"#00c9db","500":"#00adbd","600":"#00919e","700":"#007580","800":"#00545c","900":"#00383d","950":"#002529"},"holler":{"50":"#fbeef6","100":"#f4cce3","200":"#e689bd","300":"#db529e","400":"#cf2b86","500":"#a22269","600":"#871c57","700":"#6e1747","800":"#541237","900":"#3b0c26","950":"#2e0a1e"},"sing":{"50":"#eff9ec","100":"#d2edc9","200":"#b5e2a7","300":"#95d581","400":"#78ca5e","500":"#5cbb3e","600":"#4d9d34","700":"#3c7b29","800":"#2d5c1e","900":"#1e3d14","950":"#172e0f"},"dance":{"50":"#fef1e1","100":"#fde0bf","200":"#fbcd98","300":"#faba70","400":"#f8a444","500":"#f7921e","600":"#d97708","700":"#ac5f06","800":"#7b4404","900":"#4a2903","950":"#311b02"}},"semantic":{"background":{"white":"#ffffff","pale":"#f5f5f6","faint":"#f9f9fa","primary":"#d81b2b","hero":"#002f6c"},"text":{"body":"#323238","heading":"#002f6c","muted":"#706f7c","primary":"#d81b2b","hero":"#002f6c","holler":"#a22269","link":"#d81b2b","success":"#008000","info":"#0074c4","warning":"#c53b00","danger":"#c40000","mono":"#ffffff"},"border":{"muted":"#706f7c","muted-strong":"#8e8d98","muted-mild":"#b6b6bc","muted-soft":"#dedee1","primary":"#d81b2b","hero":"#002f6c","pop":"#00adbd","holler":"#a22269","focus":"#db529e"},"surface-hero":"#002f6c","surface-primary":"#d81b2b","surface-hero-faint":"#e9f1fb","surface-primary-faint":"#fef0f1","surface-muted-pale":"#f5f5f6","surface-muted-soft":"#dedee1","surface-info-faint":"#f2f8fc","surface-success-faint":"#f2f9f2","surface-warning-faint":"#fcf5f2","surface-danger-faint":"#fcf2f2","surface-info":"#0074c4","surface-success":"#008000","surface-warning":"#c53b00","surface-danger":"#c40000","text-mono":"#ffffff","text-body":"#323238","text-muted":"#706f7c","text-heading":"#002f6c","border-muted-strong":"#8e8d98"},"mono":{"white":"#ffffff","black":"#000000"}}},"reserved":{"success":{"50":"#f2f9f2","100":"#d9ecd9","200":"#99cc99","300":"#47a447","400":"#249224","500":"#008000","600":"#006d00","700":"#005a00","800":"#004600","900":"#003300","950":"#002000"},"info":{"50":"#f2f8fc","100":"#d9eaf6","200":"#99c7e7","300":"#459ad4","400":"#2487cc","500":"#0074c4","600":"#0063a7","700":"#005189","800":"#00406c","900":"#002e4e","950":"#001d31"},"warning":{"50":"#fcf5f2","100":"#f3d8cc","200":"#e8b199","300":"#d7784f","400":"#ce5826","500":"#c53b00","600":"#a73200","700":"#8a2900","800":"#6c2000","900":"#4f1800","950":"#310f00"},"danger":{"50":"#fcf2f2","100":"#f9e6e6","200":"#eaa6a6","300":"#db6363","400":"#d03333","500":"#c40000","600":"#a70000","700":"#890000","800":"#6c0000","900":"#4e0000","950":"#310000"},"system":{"50":"#fffff2","100":"#ffffe6","200":"#ffffbf","300":"#ffff80","400":"#ffff40","500":"#ffff00","600":"#d9d900","700":"#b3b300","800":"#8c8c00","900":"#666600","950":"#404000"}}}</script>
+<script>
+  const DATA = JSON.parse(document.getElementById("tokens").textContent);
+  const FAMILIES = ["primary","hero","pop","holler","sing","dance","muted"];
+  const STOPS = ["50","100","200","300","400","500","600","700","800","900","950"];
+  const BRAND_META = {
+    wbc: { name: "Westpac", font: "Westpac", file: "theme-wbc.css" },
+    stg: { name: "St.George", font: "Dragon Bold", file: "theme-stg.css" },
+    bom: { name: "Bank of Melbourne", font: "Brown Pro", file: "theme-bom.css" },
+    bsa: { name: "BankSA", font: "Aller", file: "theme-bsa.css" },
+  };
+  const TYPE = [
+    ["01","3.75","60","tight 1.2"],["02","3.375","54","tight 1.2"],["03","3","48","tight 1.2"],
+    ["04","2.625","42","tight 1.2"],["05","2.25","36","tight 1.2"],["06","1.875","30","tight 1.2"],
+    ["07","1.5","24","tight 1.2"],["08","1.125","18","normal 1.4"],["09","1","16","normal 1.4"],
+    ["10","0.875","14","normal 1.4"],["11","0.875","14","loose 1.43"],
+  ];
+  const SPACING = [["0.5",3],["1",6],["1.5",9],["2",12],["2.5",15],["3",18],["4",24],["5",30],["6",36],["8",48],["10",60],["12",72],["16",96]];
+  const RADII = [["none",0],["sm",3],["md",4],["lg",5],["xl",6],["2xl",8],["3xl",12],["4xl",16],["5xl",24],["full",999]];
+
+  let brand = "wbc";
+
+  const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  // choose readable text color for a hex bg
+  function readable(hex){
+    const h = hex.replace("#",""); if (h.length < 6) return "#000";
+    const r=parseInt(h.slice(0,2),16), g=parseInt(h.slice(2,4),16), b=parseInt(h.slice(4,6),16);
+    const L = (0.299*r + 0.587*g + 0.114*b)/255; return L > 0.58 ? "#161619" : "#ffffff";
+  }
+
+  function rampEl(fam, ramp){
+    const wrap = el("div");
+    const lbl = el("div","ramp-label");
+    const dot = el("span","fam-dot"); dot.style.background = ramp["500"]; lbl.appendChild(dot);
+    lbl.appendChild(el("span",null,fam));
+    const code = el("span",null); code.style.cssText="font-family:Consolas,monospace;font-weight:400;color:var(--cp-text-soft);font-size:11px"; code.textContent = "500 "+ramp["500"];
+    lbl.appendChild(code);
+    wrap.appendChild(lbl);
+    const r = el("div","ramp");
+    STOPS.forEach(s => {
+      const c = ramp[s]; if(!c) return;
+      const sw = el("div","swatch"); sw.style.background = c; sw.style.color = readable(c);
+      sw.appendChild(el("span","s-stop",s));
+      sw.appendChild(el("span","s-hex",c));
+      r.appendChild(sw);
+    });
+    wrap.appendChild(r);
+    return wrap;
+  }
+
+  function tokEl(name, val){
+    const t = el("div","tok");
+    const chip = el("div","chip"); chip.style.background = val; t.appendChild(chip);
+    const box = el("div"); box.style.minWidth="0";
+    box.appendChild(el("div","t-name",name));
+    box.appendChild(el("div","t-val",val));
+    t.appendChild(box);
+    return t;
+  }
+
+  function render(){
+    const b = DATA.brands[brand], meta = BRAND_META[brand];
+    const hero = b.ramps.hero["500"], primary = b.ramps.primary["500"];
+    const focus = b.ramps.holler["300"] || b.ramps.holler["400"] || hero;
+    document.documentElement.style.setProperty("--brand-hero", hero);
+    document.documentElement.style.setProperty("--brand-primary", primary);
+    document.documentElement.style.setProperty("--brand-focus", hexA(focus,0.3));
+    const bm = document.getElementById("brandmark");
+    bm.textContent = meta.name[0]; bm.style.background = hero;
+    document.getElementById("primTag").textContent = meta.file;
+
+    // ramps
+    const rh = document.getElementById("rampHost"); rh.innerHTML="";
+    FAMILIES.forEach(f => { if(b.ramps[f]) rh.appendChild(rampEl(f, b.ramps[f])); });
+
+    // reserved (shared, brand-independent)
+    const resHost = document.getElementById("reservedHost"); resHost.innerHTML="";
+    Object.entries(DATA.reserved).forEach(([f, ramp]) => resHost.appendChild(rampEl(f, ramp)));
+
+    // semantic
+    fillTok("semBg", {
+      "background-white": b.semantic.background.white,
+      "background-pale": b.semantic.background.pale,
+      "background-primary": b.semantic.background.primary,
+      "background-hero": b.semantic.background.hero,
+      "surface-hero-faint": b.semantic["surface-hero-faint"],
+      "surface-primary-faint": b.semantic["surface-primary-faint"],
+      "surface-muted-pale": b.semantic["surface-muted-pale"],
+      "surface-info": b.semantic["surface-info"],
+      "surface-success": b.semantic["surface-success"],
+      "surface-warning": b.semantic["surface-warning"],
+      "surface-danger": b.semantic["surface-danger"],
+    });
+    fillTok("semText", b.semantic.text);
+    fillTok("semBorder", b.semantic.border);
+
+    renderType(meta.font);
+    renderSpacing();
+    renderRadius();
+    renderComponents(b, meta);
+  }
+
+  function fillTok(id, obj){
+    const host = document.getElementById(id); host.innerHTML="";
+    Object.entries(obj).forEach(([k,v]) => { if(v) host.appendChild(tokEl(k, v)); });
+  }
+
+  function hexA(hex, a){
+    const h = hex.replace("#",""); if(h.length<6) return hex;
+    const r=parseInt(h.slice(0,2),16), g=parseInt(h.slice(2,4),16), bl=parseInt(h.slice(4,6),16);
+    return `rgba(${r},${g},${bl},${a})`;
+  }
+
+  function renderType(font){
+    const host = document.getElementById("typeHost"); host.innerHTML="";
+    TYPE.forEach(([step,rem,px,lh]) => {
+      const row = el("div","type-row");
+      const meta = el("div","type-meta"); meta.innerHTML = `${step}<br>${px}px / ${rem}rem<br>${lh}`;
+      const s = el("div","type-sample","Grow with confidence");
+      s.style.fontSize = Math.min(parseFloat(px), 40) + "px";
+      s.style.fontWeight = parseInt(step) <= 7 ? "700" : "400";
+      row.appendChild(meta); row.appendChild(s); host.appendChild(row);
+    });
+  }
+
+  function renderSpacing(){
+    const host = document.getElementById("spaceHost"); host.innerHTML="";
+    SPACING.forEach(([step,px]) => {
+      const row = el("div","scale-row");
+      row.appendChild(el("div","lbl", `${step} · ${px}px`));
+      const bar = el("div","bar"); bar.style.width = px+"px";
+      row.appendChild(bar); host.appendChild(row);
+    });
+  }
+
+  function renderRadius(){
+    const host = document.getElementById("radiusHost"); host.innerHTML="";
+    RADII.forEach(([name,px]) => {
+      const box = el("div","radius-box");
+      const sq = el("div","sq"); sq.style.borderRadius = (px===999?24:px)+"px";
+      box.appendChild(sq);
+      box.appendChild(el("div","cap", name));
+      host.appendChild(box);
+    });
+  }
+
+  function renderComponents(b, meta){
+    const hero = b.ramps.hero["500"], primary = b.ramps.primary["500"];
+    const heroHover = b.ramps.hero["400"], primaryHover = b.ramps.primary["400"], primaryActive = b.ramps.primary["200"];
+    const mutedPale = b.ramps.muted["100"], mutedStrong = b.ramps.muted["400"], mutedText = b.ramps.muted["500"];
+    const body = b.semantic["text-body"] || b.ramps.muted["950"];
+    const white = b.mono.white;
+
+    const btn = (label, sz, style, extra="") =>
+      `<button class="gel-btn sz-${sz} ${extra}" style="${style}">${label}</button>`;
+
+    // looks (medium)
+    document.getElementById("btnLooks").innerHTML =
+      btn("Hero","medium",`background:${hero};color:${white};border-color:${hero}`) +
+      btn("Primary","medium",`background:${primary};color:${white};border-color:${primary}`) +
+      btn("Faint","medium",`background:${mutedPale};color:${mutedText};border-color:${mutedStrong}`) +
+      btn("Link","medium",`background:transparent;color:${primary};border:0;text-decoration:underline`);
+
+    // soft
+    document.getElementById("btnSoft").innerHTML =
+      btn("Hero soft","medium",`background:${white};color:${body};border-color:${hero}`) +
+      btn("Primary soft","medium",`background:${white};color:${body};border-color:${primary}`) +
+      btn("Faint soft","medium",`background:${white};color:${mutedText};border-color:${mutedStrong}`);
+
+    // states
+    document.getElementById("btnState").innerHTML =
+      btn("Default","medium",`background:${primary};color:${white};border-color:${primary}`) +
+      btn("Hover","medium",`background:${primaryHover};color:${white};border-color:${primaryHover}`) +
+      btn("Active","medium",`background:${primaryActive};color:${body};border-color:${primaryActive}`) +
+      btn("Disabled","medium",`background:${primary};color:${white};border-color:${primary}`,"is-disabled");
+
+    // sizes
+    document.getElementById("btnSizes").innerHTML =
+      ["small","medium","large","xlarge"].map(sz =>
+        btn(sz[0].toUpperCase()+sz.slice(1),sz,`background:${hero};color:${white};border-color:${hero}`)).join("");
+
+    // badges
+    const badge = (label, bg, fg, extra="") => `<span class="gel-badge" style="${extra||`background:${bg};color:${fg};border-color:${bg}`}">${label}</span>`;
+    const R = DATA.reserved;
+    document.getElementById("badges").innerHTML =
+      badge("Hero", hero, white) + badge("Primary", primary, white) +
+      badge("Info", R.info["500"], white) + badge("Success", R.success["500"], white) +
+      badge("Warning", R.warning["500"], white) + badge("Danger", R.danger["500"], white) +
+      badge("Faint", b.ramps.muted["200"], body);
+    document.getElementById("badgesSoft").innerHTML =
+      badge("Hero", null, null, `background:${hexA(hero,.12)};color:${hero};border-color:${hexA(hero,.35)}`) +
+      badge("Success", null, null, `background:${hexA(R.success["500"],.12)};color:${R.success["700"]};border-color:${hexA(R.success["500"],.35)}`) +
+      badge("Danger", null, null, `background:${hexA(R.danger["500"],.12)};color:${R.danger["700"]};border-color:${hexA(R.danger["500"],.35)}`);
+
+    // alerts
+    const alerts = [
+      ["info","Information","Your statement is ready to view.", R.info],
+      ["success","Payment successful","$250.00 was sent to John Smith.", R.success],
+      ["warning","Action needed","Verify your details before continuing.", R.warning],
+      ["danger","Something went wrong","We couldn't process that transfer.", R.danger],
+    ];
+    document.getElementById("alerts").innerHTML = alerts.map(([k,title,msg,ramp]) => {
+      const c = ramp["500"], faint = hexA(c,0.08);
+      const glyph = k==="success"?"✓":k==="danger"?"!":k==="warning"?"!":"i";
+      return `<div class="gel-alert" style="background:${faint};border-color:${c}">
+        <div class="a-icon" style="background:${c}">${glyph}</div>
+        <div><div class="a-title" style="color:${ramp["700"]}">${title}</div><div>${msg}</div></div>
+      </div>`;
+    }).join("");
+  }
+
+  // brand toggle
+  document.getElementById("brandSeg").addEventListener("click", e => {
+    const btn = e.target.closest("button"); if(!btn) return;
+    brand = btn.dataset.brand;
+    document.querySelectorAll("#brandSeg button").forEach(x => {
+      const on = x === btn; x.setAttribute("aria-pressed", on);
+      x.style.background = on ? DATA.brands[brand].ramps.hero["500"] : "";
+    });
+    render();
+  });
+  // theme toggle
+  document.getElementById("themeSeg").addEventListener("click", e => {
+    const btn = e.target.closest("button"); if(!btn) return;
+    document.documentElement.setAttribute("data-theme", btn.dataset.theme);
+    document.querySelectorAll("#themeSeg button").forEach(x => x.setAttribute("aria-pressed", x === btn));
+  });
+
+  // init: sync theme buttons + active brand button bg
+  (function(){
+    const t = document.documentElement.getAttribute("data-theme");
+    document.querySelectorAll("#themeSeg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.theme === t));
+    render();
+    document.querySelector('#brandSeg button[data-brand="wbc"]').style.background = DATA.brands.wbc.ramps.hero["500"];
+  })();
+</script>
+</body>
+</html>
