@@ -1,0 +1,70 @@
+/**
+ * ILLUSTRATIVE / NON-BREAKING — Division 1 proposal.
+ *
+ * Not imported anywhere. Makes `token-theme-guidance.md` P1-2 concrete: the four token families
+ * currently improvised per-component — elevation, motion, z-index, opacity.
+ *
+ * Today: no `--shadow-*`, no duration/easing tokens (only one inline utility at
+ * `css/shared/utilities.css:8-12`), no z-index scale (`z-[999]` appears raw in
+ * `apps/site/src/app/layout.tsx:25`), and opacity accents are baked hexes
+ * (`--wbc-primary-opacity: #da171080`, `theme-wbc.css:34`).
+ *
+ * All additive. Shadow tint is expressed against a token so brands can tune it.
+ */
+
+@theme inline static {
+  /* --- Elevation ladder --- */
+  --shadow-0: none;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.06);
+  --shadow-md: 0 2px 6px -1px rgb(0 0 0 / 0.10), 0 1px 2px -1px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 8px 20px -4px rgb(0 0 0 / 0.12), 0 3px 6px -3px rgb(0 0 0 / 0.10);
+  --shadow-xl: 0 18px 40px -8px rgb(0 0 0 / 0.16), 0 6px 12px -6px rgb(0 0 0 / 0.12);
+
+  /* --- Motion --- */
+  --duration-fast: 150ms;
+  --duration-base: 300ms; /* matches the existing hardcoded background-transition */
+  --duration-slow: 500ms;
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1); /* the existing curve, tokenised */
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+  /* --- Z-index ladder (named, so layering stops being a guessing game) --- */
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-overlay: 1200;
+  --z-modal: 1300;
+  --z-popover: 1400;
+  --z-toast: 1500;
+
+  /* --- Opacity scale --- */
+  --opacity-0: 0;
+  --opacity-8: 0.08;
+  --opacity-16: 0.16;
+  --opacity-50: 0.5;
+  --opacity-72: 0.72;
+  --opacity-100: 1;
+}
+
+/**
+ * Motion utility WITH a reduced-motion guard (the current `background-transition` utility has none).
+ * Pattern to standardise per `web-design-guidelines` "honor prefers-reduced-motion".
+ */
+@utility motion-safe-fade {
+  transition-property: opacity, transform;
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  @utility motion-safe-fade {
+    transition-duration: 0.01ms;
+  }
+}
+
+/**
+ * Deriving an opacity accent from the SOURCE colour instead of baking a hex.
+ * Replaces `--wbc-primary-opacity: #da171080` with something that tracks the primary automatically.
+ * Illustrative — real placement would be inside each brand's token block.
+ */
+[data-brand='wbc'] {
+  --primary-opacity-derived: color-mix(in srgb, var(--wbc-primary-500) 50%, transparent);
+}

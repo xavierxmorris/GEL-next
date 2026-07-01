@@ -1,0 +1,54 @@
+/**
+ * ILLUSTRATIVE / NON-BREAKING — Division 1 proposal.
+ *
+ * Not imported anywhere. Makes `token-theme-guidance.md` P1-1 concrete: font-weight and
+ * letter-spacing (tracking) tokens the current type layer is missing
+ * (`packages/style-config/src/css/shared/typography.css` has size + line-height only).
+ *
+ * IMPORTANT brand caveat (see audit §3): WBC (`Westpac`) and STG (`Dragon Bold`) currently map
+ * every weight 100-900 to a single BOLD font file (`brand-fonts.css:45-63`). On those brands the
+ * light/regular/medium tokens below will render bold until real weight files are sourced. Either
+ * ship the missing cuts or document the degradation — do not assume the tokens "work" everywhere.
+ */
+
+@theme inline static {
+  /* --- Font weight tokens (semantic, not raw numbers) --- */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* --- Letter-spacing / tracking tokens ---
+   * Display sizes read loose at 40-60px with default tracking; tighten them.
+   * Small text gets slightly positive tracking for legibility. */
+  --tracking-tighter: -0.02em; /* hero / display (>= 2.25rem) */
+  --tracking-tight: -0.01em; /* large headings */
+  --tracking-normal: 0em; /* body default */
+  --tracking-wide: 0.01em; /* small caps / eyebrows / captions */
+}
+
+/**
+ * Optional: a display type utility that PAIRS size + tight tracking, so headline treatment is one
+ * decision instead of three. Mirrors the existing `@utility typography-brand-*` shape
+ * (`typography.css:104-108`) but adds tracking + a bold default.
+ *
+ * Illustrative only — the real utility would be generated alongside the existing scale.
+ */
+@utility typography-display-* {
+  font-size: --value(--typography-brand-size-*);
+  line-height: --value(--typography-brand-line-height-*);
+  font-family: var(--font-brand), var(--font-family-sans);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-tighter);
+}
+
+/**
+ * Optional P2 — fluid display sizes via clamp(), so hero headlines scale WITHOUT the JS breakpoint
+ * system (frontend-direction §3). Min at mobile, max at the largest existing step, viewport-fluid
+ * between. Keep to a small set (1-3) reserved for hero/marketing surfaces.
+ */
+@theme inline static {
+  --typography-fluid-display-lg: clamp(2.25rem, 1.2rem + 4.5vw, 3.75rem);
+  --typography-fluid-display-md: clamp(1.875rem, 1.1rem + 3vw, 3rem);
+}
