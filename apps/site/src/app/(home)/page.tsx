@@ -26,6 +26,7 @@ export default async function Homepage() {
 
   return (
     <main className="pb-8 font-gel-sans text-gel-text" data-brand="wbc">
+      <h1 className="sr-only">Global Experience Language</h1>
       <Hero />
       <ActionBar />
       <HomePageContent articleRows={articleRows} />
