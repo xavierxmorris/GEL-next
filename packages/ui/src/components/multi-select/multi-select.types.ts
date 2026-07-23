@@ -18,7 +18,7 @@ export type MultiSelectContextProps<T extends object = object> = {
   buttonRef: RefObject<HTMLButtonElement>;
   listBoxRef: RefObject<HTMLUListElement>;
   popoverRef: RefObject<HTMLDivElement>;
-  selectAllRef: RefObject<HTMLInputElement>;
+  selectAllRef: RefObject<HTMLLIElement>;
   inputRef: RefObject<HTMLInputElement>;
   filterText: string;
   overlayProps: DOMProps;
@@ -33,6 +33,16 @@ export type MultiSelectItemProps<T extends object = object> = { description?: st
 export type MultiSelectValue = { textValue?: string; content?: ReactNode; key: Key; description?: string };
 
 export type MultiSelectProps<T> = {
+  /**
+   * Accessible label for the multi-select trigger. Provide this (or
+   * `aria-labelledby`) so the trigger has an accessible name for screen readers.
+   */
+  'aria-label'?: string;
+  /**
+   * Id(s) of the element(s) that label the multi-select trigger. Use instead of
+   * `aria-label` when a visible label element already exists.
+   */
+  'aria-labelledby'?: string;
   /**
    * Whether to hide the filter input in the dropdown
    * @default false

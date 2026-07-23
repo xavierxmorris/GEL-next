@@ -13,6 +13,8 @@ type Variants = VariantProps<typeof triggerStyles>;
 export type MultiSelectSize = ResponsiveVariants<Variants['size']>;
 
 export type MultiSelectListBoxTriggerProps<T> = {
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
   id?: string;
   placeholder: string;
   selectedKeys?: ListProps<T>['selectedKeys'];

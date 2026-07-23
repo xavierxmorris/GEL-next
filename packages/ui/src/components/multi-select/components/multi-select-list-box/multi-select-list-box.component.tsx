@@ -23,8 +23,8 @@ export function MultiSelectListBox<T extends object = object>({ listBoxRef, ...p
 
   return (
     <div className={styles.container()}>
-      {selectionMode === 'multiple' && stateCollection.length > 0 && !hideSelectAll && <MultiSelectSelectAllOption />}
       <ul {...listBoxProps} ref={listBoxRef} className={styles.ul()}>
+        {selectionMode === 'multiple' && stateCollection.length > 0 && !hideSelectAll && <MultiSelectSelectAllOption />}
         {stateCollection.length > 0 ? (
           stateCollection.map(item =>
             item.type === 'section' ? (

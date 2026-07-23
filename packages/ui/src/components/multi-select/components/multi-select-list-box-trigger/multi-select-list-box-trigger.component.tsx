@@ -18,6 +18,8 @@ export function MultiSelectListBoxTrigger<T>({
   triggerProps,
   id,
   width,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
 }: MultiSelectListBoxTriggerProps<T>) {
   const { size, overlayState, listState, buttonRef, inputRef } = useContext(MultiSelectContext);
   const selectionMode = listState.selectionManager.selectionMode;
@@ -106,6 +108,8 @@ export function MultiSelectListBoxTrigger<T>({
             aria-autocomplete="list"
             tabIndex={undefined}
             aria-haspopup="dialog"
+            aria-label={ariaLabelledby ? undefined : (ariaLabel ?? placeholder)}
+            aria-labelledby={ariaLabelledby}
             id={id}
           >
             {/* Selected items */}
@@ -122,6 +126,7 @@ export function MultiSelectListBoxTrigger<T>({
             <Button
               className={styles.clearButton()}
               look="unstyled"
+              aria-label="Clear all selected items"
               onClick={() => {
                 listState.selectionManager.clearSelection();
               }}

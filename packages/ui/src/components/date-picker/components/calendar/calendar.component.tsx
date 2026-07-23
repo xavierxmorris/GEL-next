@@ -71,7 +71,7 @@ export function Calendar({ value, ...props }: CalendarProps) {
     <div {...calendarProps}>
       <div className="flex items-center justify-between">
         <div className="flex gap-3">
-          <Select onChange={handleMonthChange} value={state.visibleRange.start.month}>
+          <Select onChange={handleMonthChange} value={state.visibleRange.start.month} aria-label="Month">
             {MONTHS.map(month => (
               <option key={month.value} value={month.value}>
                 {month.label}
@@ -79,7 +79,7 @@ export function Calendar({ value, ...props }: CalendarProps) {
             ))}
           </Select>
 
-          <Select onChange={handleYearChange} value={state.visibleRange.start.year}>
+          <Select onChange={handleYearChange} value={state.visibleRange.start.year} aria-label="Year">
             {years.map(year => (
               <option key={year.value} value={year.value}>
                 {year.label}
