@@ -17,7 +17,7 @@ export function TabsTabPanel({
 }: TabsTabPanelProps) {
   const ref = useRef(null);
   const { isFocused, focusProps } = useFocusRing();
-  const { tabPanelProps } = useTabPanel({ ...props }, state, ref);
+  const { tabPanelProps } = useTabPanel({ ...props, id }, state, ref);
 
   const isSelected = state.selectedItem?.key === id;
 

@@ -38,6 +38,7 @@ export const Default: Story = {
 export const Invalid: Story = {
   args: {
     invalid: true,
+    'aria-label': 'Invalid input example',
   },
 };
 
@@ -47,6 +48,7 @@ export const Invalid: Story = {
 export const Disabled: Story = {
   args: {
     disabled: true,
+    'aria-label': 'Disabled input example',
   },
 };
 
@@ -67,6 +69,7 @@ export const Sizes = () => (
 export const ReadOnly: Story = {
   args: {
     readOnly: true,
+    'aria-label': 'Read-only input example',
   },
 };
 
