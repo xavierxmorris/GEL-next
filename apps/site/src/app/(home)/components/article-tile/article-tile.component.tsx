@@ -29,7 +29,7 @@ export function ArticleTile({ article, slug, className, layout, index }: Article
         </div>
       )}
       <div className={styles.contentWrapper({})}>
-        <h4 className={styles.title({})}>{article.cardTitle}</h4>
+        <h2 className={styles.title({})}>{article.cardTitle}</h2>
         <p className={styles.description({})}>{article.smallDescription}</p>
         <ArrowRightIcon className={styles.icon({})} />
       </div>

@@ -26,7 +26,7 @@ export function Header({ className, title, brand }: { brand: string; className?:
 
     window.addEventListener('scroll', handleScroll);
 
-    return () => window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
@@ -36,9 +36,9 @@ export function Header({ className, title, brand }: { brand: string; className?:
         <HamburgerMenuIcon color="reversed" className="mx-auto" />
       </button>
 
-      <h2 className={styles.title()} ref={headerRef} id="header" aria-hidden tabIndex={-1}>
+      <h1 className={styles.title()} ref={headerRef} id="header" tabIndex={-1}>
         {title}
-      </h2>
+      </h1>
 
       {/* TODO: TEMPORARILY DISABLED - DARK MODE TOKENS TO BE INCLUDED IN FUTURE UPDATE */}
       {/* <div className="fixed top-2.5 right-2">
