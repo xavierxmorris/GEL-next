@@ -1,0 +1,4 @@
+# Preserve the canvas extension sources byte-for-byte (CRLF as authored),
+# so every checkout reproduces the exact bytes shipped to the shared gist.
+# Kept as `text` (not `-text`) so the files still render as readable diffs.
+*.mjs text eol=crlf
