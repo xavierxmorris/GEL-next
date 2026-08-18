@@ -16,3 +16,5 @@ This demo has two layers:
 2. **Layer 2:** builds on Layer 1 and targets the Layer 1 branch.
 
 The pull requests are first created as ordinary app-native PRs. GitHub stack metadata is registered only after both PRs exist.
+
+See the [worked two-layer example](example.md) for the exact branch and PR chain.
